@@ -2,7 +2,7 @@
 # Copyright (C) 2001-2021 OTRS AG, https://otrs.com/
 # Copyright (C) 2021 Znuny GmbH, https://znuny.org/
 # --
-# $origin: Znuny - 17d00b85a8fcf11dc02be255b0adff4d616546f9 - Kernel/Output/HTML/Templates/Standard/AgentTicketActionCommon.tt
+# $origin: Znuny - 63c0377d5c170ed57d98338873dad38f576f74da - Kernel/Output/HTML/Templates/Standard/AgentTicketActionCommon.tt
 # --
 # This software comes with ABSOLUTELY NO WARRANTY. For details, see
 # the enclosed file COPYING for license information (GPL). If you
@@ -595,6 +595,7 @@
                                                                         [% INCLUDE "FormElements/AttachmentList.tt" %]
                                                                     </div>
                                                                 </div>
+                                                                [% Data.AttachmentSelection %]
                                                             </div>
                                                         </div>
                                                         <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-2 gy-3">

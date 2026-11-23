@@ -2,7 +2,7 @@
 # Copyright (C) 2001-2021 OTRS AG, https://otrs.com/
 # Copyright (C) 2021 Znuny GmbH, https://znuny.org/
 # --
-# $origin: Znuny - 7764301d9b277c21629182c35bc06730e6c64b45 - Kernel/Modules/AgentTicketActionCommon.pm
+# $origin: Znuny - 8bfd2ca1b694a1431df413d72fc5d731d0c5956d - Kernel/Modules/AgentTicketActionCommon.pm
 # --
 # This software comes with ABSOLUTELY NO WARRANTY. For details, see
 # the enclosed file COPYING for license information (GPL). If you
@@ -1380,6 +1380,8 @@ sub Run {
                 );
             }
 
+            push @Attachments, $LayoutObject->GetReusedArticleAttachments();
+
             my $From = "\"$Self->{UserFullname}\" <$Self->{UserEmail}>";
             my @NotifyUserIDs;
 
@@ -2583,10 +2585,11 @@ sub _Mask {
                     YearPeriodFuture => 5,
                     DiffTime         => $ConfigObject->Get('Ticket::Frontend::PendingDiffTime')
                         || 0,
-                    Class                => $Param{DateInvalid} || ' ',
-                    Validate             => 1,
-                    ValidateDateInFuture => 1,
-                    Calendar             => $Calendar,
+                    Class                      => $Param{DateInvalid} || ' ',
+                    Validate                   => 1,
+                    ValidateDateInFuture       => 1,
+                    PendingSkipUnavailableDays => 1,
+                    Calendar                   => $Calendar,
                 );
 
                 $LayoutObject->Block(
@@ -2721,6 +2724,10 @@ sub _Mask {
 
             push @{ $Param{AttachmentList} }, $Attachment;
         }
+
+        $Param{AttachmentSelection} = $LayoutObject->RenderArticleAttachmentSelection(
+            TicketID => $Self->{TicketID},
+        );
 
         $LayoutObject->Block(
             Name => 'WidgetArticle',
