@@ -2,7 +2,7 @@
 # Copyright (C) 2001-2021 OTRS AG, https://otrs.com/
 # Copyright (C) 2021 Znuny GmbH, https://znuny.org/
 # --
-# $origin: Znuny - 8bfd2ca1b694a1431df413d72fc5d731d0c5956d - Kernel/Modules/AgentTicketActionCommon.pm
+# $origin: Znuny - ead9b384aff038d09e31d6cd750fc1ddfc7793fa - Kernel/Modules/AgentTicketActionCommon.pm
 # --
 # This software comes with ABSOLUTELY NO WARRANTY. For details, see
 # the enclosed file COPYING for license information (GPL). If you
@@ -45,6 +45,8 @@ sub new {
     {
         $Self->{LoadedFormDraftID} = $Kernel::OM->Get('Kernel::System::Web::Request')->LoadFormDraft(
             FormDraftID => $Kernel::OM->Get('Kernel::System::Web::Request')->GetParam( Param => 'FormDraftID' ),
+            ObjectType  => 'Ticket',
+            ObjectID    => $Self->{TicketID},
             UserID      => $Self->{UserID},
         );
     }
@@ -1496,6 +1498,8 @@ sub Run {
             $GetParam{FormDraftID}
             && !$FormDraftObject->FormDraftDelete(
                 FormDraftID => $GetParam{FormDraftID},
+                ObjectType  => 'Ticket',
+                ObjectID    => $Self->{TicketID},
                 UserID      => $Self->{UserID},
             )
             )
